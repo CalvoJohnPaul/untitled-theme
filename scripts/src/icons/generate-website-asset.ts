@@ -1,5 +1,4 @@
 import {Biome} from '@biomejs/js-api/nodejs';
-import * as p from '@clack/prompts';
 import path from 'node:path';
 import {type CodeToHastOptions, codeToHtml} from 'shiki';
 import * as svgson from 'svgson';
@@ -11,14 +10,10 @@ const biome = new Biome();
 const {projectKey} = biome.openProject(getWorkspaceRoot());
 
 async function generateWebsiteAsset() {
-	p.intro('Generating database');
-
-	const spinner = p.spinner();
-
-	spinner.start('Fetching icons');
+	console.log('Fetching icons...');
 	const icons = await getIcons();
 
-	spinner.message('Creating database content');
+	console.log('Generating icon snippets...');
 	const promises = icons.map(async (icon) => {
 		const [html, react, solid, svelte] = await Promise.all([
 			toHtmlSnippet(icon.html),
@@ -41,7 +36,7 @@ async function generateWebsiteAsset() {
 
 	const items = await Promise.all(promises);
 
-	spinner.message('Writing static catalog and icon snippets');
+	console.log('Writing static catalog and icon snippets...');
 	await writeWebsiteIconAssets(items, {
 		catalogFile: path.join(
 			getWorkspaceRoot(),
@@ -57,8 +52,7 @@ async function generateWebsiteAsset() {
 		),
 	});
 
-	spinner.stop();
-	p.outro('Database generated successfully!');
+	console.log('Website icon assets generated.');
 }
 
 const SHIKI_CONFIG = {
@@ -229,11 +223,6 @@ async function toSvelteSnippet(svg: string) {
 
 		${svelteSvg}
 	`;
-
-	/* FIXME */
-	const {content} = biome.formatContent(projectKey, component, {
-		filePath: 'Component.svelte',
-	});
 
 	return {
 		raw: component,

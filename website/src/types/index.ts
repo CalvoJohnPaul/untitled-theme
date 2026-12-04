@@ -3,7 +3,7 @@ export interface ColorPalette {
 	children: Record<string, string>;
 }
 
-export interface IconSnippetEntry {
+interface IconSnippetEntry {
 	raw: string;
 	html: string;
 }

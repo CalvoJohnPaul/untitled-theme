@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-export const PREVIEW_BATCH_SIZE = 32;
+const PREVIEW_BATCH_SIZE = 32;
 
 interface WebsiteIcon {
 	name: string;

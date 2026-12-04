@@ -13,7 +13,7 @@ export function seedIconPreviews(page: number, previews: Previews) {
 	listeners.get(page)?.forEach((notify) => void notify());
 }
 
-export function loadIconPreviews(page: number): Promise<Previews> {
+function loadIconPreviews(page: number): Promise<Previews> {
 	const cached = cache.get(page);
 	if (cached) return Promise.resolve(cached);
 	const existing = pending.get(page);
@@ -47,8 +47,6 @@ export function useIconPreviews(pages: number[]) {
 	const [error, setError] = useState(false);
 	const [attempt, setAttempt] = useState(0);
 
-	// Shared requests survive row unmounts; only the currently mounted row updates state.
-	// biome-ignore lint/correctness/useExhaustiveDependencies: attempt explicitly retries a failed batch without changing its URL.
 	useEffect(() => {
 		let active = true;
 		const keys = batchKey.split(',').filter(Boolean).map(Number);

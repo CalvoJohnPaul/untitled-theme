@@ -5,5 +5,5 @@
 		"types": ["node", "vitest/globals"],
 		"resolveJsonModule": true
 	},
-	"include": ["src", "tests", "vitest.setup.ts"]
+	"include": ["src", "tests"]
 }

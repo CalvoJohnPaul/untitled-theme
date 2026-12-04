@@ -49,7 +49,6 @@ export function VirtualRows({
 		};
 	}, []);
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: a new estimate invalidates measured row heights after responsive layout changes.
 	useLayoutEffect(() => {
 		// A filtered list starts at its first row, even after a deep scroll.
 		if (

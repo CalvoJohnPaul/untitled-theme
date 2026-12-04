@@ -1,0 +1,96 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      icons-react:
+        description: React icons
+        type: choice
+        default: skip
+        options: [skip, patch, minor, major]
+      icons-solid:
+        description: Solid icons
+        type: choice
+        default: skip
+        options: [skip, patch, minor, major]
+      icons-svelte:
+        description: Svelte icons
+        type: choice
+        default: skip
+        options: [skip, patch, minor, major]
+      colors:
+        description: Colors
+        type: choice
+        default: skip
+        options: [skip, patch, minor, major]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Require the latest main commit
+        shell: bash
+        run: |
+          test "$GITHUB_REF" = refs/heads/main || { echo "::error::Run releases from main."; exit 1; }
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)" || { echo "::error::main has changed. Start a new release run."; exit 1; }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Version, build, and pack selected packages
+        env:
+          RELEASE_INPUTS: ${{ toJSON(inputs) }}
+        run: node scripts/src/release/release.ts prepare "$RUNNER_TEMP/release"
+      - name: Save packages for publishing and retries
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-release
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+          retention-days: 7
+      - name: Push release commit and tags
+        id: commit
+        run: node scripts/src/release/release.ts commit "$RUNNER_TEMP/release"
+
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          registry-url: 'https://registry.npmjs.org'
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-release
+          path: ${{ runner.temp }}/release
+      - name: Publish selected packages with npm trusted publishing
+        run: node scripts/src/release/release.ts publish "$RUNNER_TEMP/release"

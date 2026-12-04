@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import * as p from '@clack/prompts';
+import {fileURLToPath} from 'node:url';
 import yargs from 'yargs';
 import {hideBin} from 'yargs/helpers';
 import {generateIconsReact} from './generate-icons-react.js';
@@ -10,63 +10,39 @@ const REACT = 'react';
 const SVELTE = 'svelte';
 const SOLID = 'solid';
 
-async function generateIcons() {
-	const argv = await yargs(hideBin(process.argv))
+export async function generateIcons(args = hideBin(process.argv)) {
+	const argv = await yargs(args)
+		.exitProcess(false)
 		.option('framework', {
 			type: 'array',
 			alias: 'f',
 			choices: [REACT, SVELTE, SOLID],
+			requiresArg: true,
+			default: [REACT, SVELTE, SOLID],
 		})
 		.parse();
 
-	p.intro('Generate icons');
-
-	const selectedFrameworks = argv.framework?.length
-		? argv.framework
-		: await p.multiselect({
-				message: 'Select frameworks:',
-				options: [
-					{
-						label: 'React',
-						value: REACT,
-					},
-					{
-						label: 'Svelte',
-						value: SVELTE,
-					},
-					{
-						label: 'Solid',
-						value: SOLID,
-					},
-				],
-				required: true,
-				initialValues: argv.framework ?? [],
-			});
-
-	if (p.isCancel(selectedFrameworks)) {
-		p.cancel('Cancelled');
-		process.exit(0);
-	}
-
-	const spinner = p.spinner();
-	spinner.start('Generating icons');
+	const selectedFrameworks = argv.framework;
+	console.log(`Generating icons: ${selectedFrameworks.join(', ')}`);
 
 	const promises: Promise<void>[] = [];
 
-	try {
-		if (selectedFrameworks.includes(REACT)) promises.push(generateIconsReact());
-		if (selectedFrameworks.includes(SVELTE))
-			promises.push(generateIconsSvelte());
-		if (selectedFrameworks.includes(SOLID)) promises.push(generateIconsSolid());
+	if (selectedFrameworks.includes(REACT)) promises.push(generateIconsReact());
+	if (selectedFrameworks.includes(SVELTE)) promises.push(generateIconsSvelte());
+	if (selectedFrameworks.includes(SOLID)) promises.push(generateIconsSolid());
 
-		await Promise.all(promises);
-		spinner.stop('Icons generated');
-		p.outro('Goodbye!');
+	await Promise.all(promises);
+	console.log('Icons generated.');
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+	try {
+		await generateIcons();
 	} catch (error) {
-		spinner.stop('Icon generation failed');
-		p.log.error(error instanceof Error ? error.message : String(error));
+		console.error(
+			'Icon generation failed:',
+			error instanceof Error ? error.message : String(error),
+		);
 		process.exitCode = 1;
 	}
 }
-
-generateIcons();

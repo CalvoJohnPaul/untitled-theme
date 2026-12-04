@@ -23,30 +23,8 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
-			"nursery": {
-				"useTailwindSortedClasses": {
-					"fix": "safe",
-					"level": "on"
-				}
-			},
-			"suspicious": {
-				"noExplicitAny": "off",
-				"noArrayIndexKey": "off"
-			},
-			"security": {
-				"noDangerouslySetInnerHtml": "off",
-				"noDangerouslySetInnerHtmlWithChildren": "off"
-			},
 			"a11y": {
 				"noSvgWithoutTitle": "off"
-			},
-			"correctness": {
-				"noUnusedVariables": "warn",
-				"noUnusedFunctionParameters": "warn"
-			},
-			"complexity": {
-				"noImportantStyles": "off"
 			}
 		}
 	},

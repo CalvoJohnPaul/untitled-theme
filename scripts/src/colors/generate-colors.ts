@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import * as p from '@clack/prompts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -12,9 +11,7 @@ import {generateColorsVars} from './generate-colors-vars.js';
 const outdir = path.join(getWorkspaceRoot(), 'packages/colors/src');
 
 export async function generateColors() {
-	const spinner = p.spinner();
-
-	spinner.start('Generating colors...');
+	console.log('Generating colors...');
 
 	await fs.rm(outdir, {force: true, recursive: true});
 	await fs.mkdir(outdir, {recursive: true});
@@ -26,7 +23,7 @@ export async function generateColors() {
 		generateColorsVanilla(),
 	]);
 
-	spinner.stop('Colors generated!');
+	console.log('Colors generated.');
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -62,6 +62,7 @@
 	}
 
 	[hidden] {
+		/* biome-ignore lint/complexity/noImportantStyles: "" */
 		display: none !important;
 	}
 

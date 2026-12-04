@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noExplicitAny: "" */
 function isObject<T extends Record<string, unknown>>(
 	value: unknown,
 ): value is T {

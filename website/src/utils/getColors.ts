@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noExplicitAny: "" */
 import colors from '@/assets/colors.json';
 import type {ColorPalette} from '@/types';
 import {isPlainObject} from 'es-toolkit';

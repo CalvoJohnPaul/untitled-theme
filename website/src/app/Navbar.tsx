@@ -114,7 +114,6 @@ function useLinks() {
 		path: string;
 		label: string;
 		active?: boolean;
-		hidden?: boolean;
 		external?: boolean;
 	}[] = [
 		{
@@ -134,7 +133,7 @@ function useLinks() {
 		},
 	];
 
-	return links.filter((link) => !link.hidden);
+	return links;
 }
 
 function ThemeToggle() {

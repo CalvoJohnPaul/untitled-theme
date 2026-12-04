@@ -32,7 +32,7 @@ export default function IconDialog({
 	);
 	const [error, setError] = useState(false);
 	const [attempt, setAttempt] = useState(0);
-	// biome-ignore lint/correctness/useExhaustiveDependencies: attempt intentionally retries the same static URL after a failed request.
+
 	useEffect(() => {
 		if (snippetCache.has(icon.name)) return;
 		const controller = new AbortController();
