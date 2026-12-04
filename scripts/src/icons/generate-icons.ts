@@ -18,11 +18,16 @@ export async function generateIcons(args = hideBin(process.argv)) {
 			alias: 'f',
 			choices: [REACT, SVELTE, SOLID],
 			requiresArg: true,
-			default: [REACT, SVELTE, SOLID],
+		})
+		.check((argv) => {
+			if (argv.framework && argv.framework.length === 0) {
+				throw new Error('Select at least one framework with --framework.');
+			}
+			return true;
 		})
 		.parse();
 
-	const selectedFrameworks = argv.framework;
+	const selectedFrameworks = argv.framework ?? [REACT, SVELTE, SOLID];
 	console.log(`Generating icons: ${selectedFrameworks.join(', ')}`);
 
 	const promises: Promise<void>[] = [];
