@@ -6,7 +6,7 @@ import {VirtualRows} from '@/templates/VirtualRows';
 import type {IconIndexEntry} from '@/types';
 import dynamic from 'next/dynamic';
 import {useLayoutEffect, useRef, useState} from 'react';
-import {useIconPreviews} from './useIconPreviews';
+import {seedIconPreviews, useIconPreviews} from './useIconPreviews';
 
 const IconDialog = dynamic(() => import('./IconDialog'), {
 	loading: () => <p role="status">Loading icon details…</p>,
@@ -18,7 +18,13 @@ function preloadDialog() {
 	});
 }
 
-export function Items({data}: {data: IconIndexEntry[]}) {
+export function Items({
+	data,
+	initialPreviews,
+}: {
+	data: IconIndexEntry[];
+	initialPreviews: Record<string, string>;
+}) {
 	const [search] = useSearchContext();
 	const [selected, setSelected] = useState<IconIndexEntry | null>(null);
 	const [dialogOpen, setDialogOpen] = useState(false);
@@ -30,6 +36,10 @@ export function Items({data}: {data: IconIndexEntry[]}) {
 	} | null>(null);
 
 	useLayoutEffect(() => {
+		// Seed only in the browser, before the measured virtual rows mount.
+		if (Object.keys(initialPreviews).length > 0) {
+			seedIconPreviews(1, initialPreviews);
+		}
 		const element = grid.current;
 		if (!element) return;
 		const update = () => {
@@ -49,10 +59,15 @@ export function Items({data}: {data: IconIndexEntry[]}) {
 		const observer = new ResizeObserver(update);
 		observer.observe(element);
 		return () => observer.disconnect();
-	}, []);
+	}, [initialPreviews]);
 
 	const query = search.replace(/\s+/g, '').toLowerCase();
 	const result = data.filter((icon) => icon.name.toLowerCase().includes(query));
+	const selectIcon = (icon: IconIndexEntry, element: HTMLButtonElement) => {
+		trigger.current = element;
+		setSelected(icon);
+		setDialogOpen(true);
+	};
 
 	return (
 		<>
@@ -67,18 +82,25 @@ export function Items({data}: {data: IconIndexEntry[]}) {
 				{result.length === 0 ? (
 					<Empty />
 				) : !layout ? (
-					<div
-						aria-hidden="true"
-						className="grid grid-cols-6 gap-2 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 xl:grid-cols-14"
-					>
-						{result.slice(0, 84).map((icon) => (
-							<div
-								key={icon.name}
-								className="flex aspect-square items-center justify-center rounded border p-2"
-							>
-								<span className="size-8 rounded bg-olive-100 motion-safe:animate-pulse dark:bg-olive-800" />
-							</div>
-						))}
+					<div className="grid grid-cols-6 gap-2 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 xl:grid-cols-14">
+						{result.slice(0, 84).map((icon) =>
+							initialPreviews[icon.name] ? (
+								<IconButton
+									key={icon.name}
+									icon={icon}
+									html={initialPreviews[icon.name]}
+									onSelect={selectIcon}
+								/>
+							) : (
+								<div
+									key={icon.name}
+									aria-hidden="true"
+									className="flex aspect-square items-center justify-center rounded border p-2"
+								>
+									<span className="size-8 rounded bg-olive-100 motion-safe:animate-pulse dark:bg-olive-800" />
+								</div>
+							),
+						)}
 					</div>
 				) : (
 					<VirtualRows
@@ -94,11 +116,7 @@ export function Items({data}: {data: IconIndexEntry[]}) {
 									(index + 1) * layout.columns,
 								)}
 								columns={layout.columns}
-								onSelect={(icon, element) => {
-									trigger.current = element;
-									setSelected(icon);
-									setDialogOpen(true);
-								}}
+								onSelect={selectIcon}
 							/>
 						)}
 					</VirtualRows>
@@ -149,30 +167,45 @@ function IconRow({
 				style={{gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`}}
 			>
 				{icons.map((icon) => (
-					<button
+					<IconButton
 						key={icon.name}
-						type="button"
-						aria-label={icon.name}
-						aria-haspopup="dialog"
-						className="flex aspect-square icon:size-8 cursor-pointer items-center justify-center rounded border icon:stroke-[1.66667] p-2 hover:bg-olive-50 dark:hover:bg-olive-800/10"
-						onPointerEnter={preloadDialog}
-						onFocus={preloadDialog}
-						onClick={(event) => onSelect(icon, event.currentTarget)}
-					>
-						{previews[icon.name] ? (
-							<span
-								aria-hidden="true"
-								dangerouslySetInnerHTML={{__html: previews[icon.name]}}
-							/>
-						) : (
-							<span
-								aria-hidden="true"
-								className="size-8 rounded bg-olive-100 motion-safe:animate-pulse dark:bg-olive-800"
-							/>
-						)}
-					</button>
+						icon={icon}
+						html={previews[icon.name]}
+						onSelect={onSelect}
+					/>
 				))}
 			</div>
 		</div>
+	);
+}
+
+function IconButton({
+	icon,
+	html,
+	onSelect,
+}: {
+	icon: IconIndexEntry;
+	html?: string;
+	onSelect: (icon: IconIndexEntry, element: HTMLButtonElement) => void;
+}) {
+	return (
+		<button
+			type="button"
+			aria-label={icon.name}
+			aria-haspopup="dialog"
+			className="icon:size-8 icon:stroke-[1.66667] flex aspect-square cursor-pointer items-center justify-center rounded border p-2 hover:bg-olive-50 dark:hover:bg-olive-800/10"
+			onPointerEnter={preloadDialog}
+			onFocus={preloadDialog}
+			onClick={(event) => onSelect(icon, event.currentTarget)}
+		>
+			{html ? (
+				<span aria-hidden="true" dangerouslySetInnerHTML={{__html: html}} />
+			) : (
+				<span
+					aria-hidden="true"
+					className="size-8 rounded bg-olive-100 motion-safe:animate-pulse dark:bg-olive-800"
+				/>
+			)}
+		</button>
 	);
 }

@@ -1,4 +1,4 @@
-import {getIconIndex} from '@/utils/getIcons';
+import {getIconIndex, getIcons} from '@/utils/getIcons';
 import type {Metadata} from 'next';
 import {Items} from './Items';
 
@@ -21,7 +21,11 @@ export const metadata: Metadata = {
 	},
 };
 
-export default function Page() {
+export default async function Page() {
 	const data = getIconIndex();
-	return <Items data={data} />;
+	const initialIcons = await getIcons(1);
+	const initialPreviews = Object.fromEntries(
+		initialIcons.map(({name, html}) => [name, html]),
+	);
+	return <Items data={data} initialPreviews={initialPreviews} />;
 }

@@ -8,6 +8,11 @@ const cache = new Map<number, Previews>();
 const pending = new Map<number, Promise<Previews>>();
 const listeners = new Map<number, Set<() => void>>();
 
+export function seedIconPreviews(page: number, previews: Previews) {
+	cache.set(page, previews);
+	listeners.get(page)?.forEach((notify) => void notify());
+}
+
 export function loadIconPreviews(page: number): Promise<Previews> {
 	const cached = cache.get(page);
 	if (cached) return Promise.resolve(cached);
@@ -19,9 +24,8 @@ export function loadIconPreviews(page: number): Promise<Previews> {
 			return response.json() as Promise<Previews>;
 		})
 		.then((previews) => {
-			cache.set(page, previews);
 			pending.delete(page);
-			listeners.get(page)?.forEach((notify) => void notify());
+			seedIconPreviews(page, previews);
 			return previews;
 		})
 		.catch((error: unknown) => {
