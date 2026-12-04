@@ -48,6 +48,8 @@ jobs:
       - run: pnpm test
       - name: Build local React icons
         run: pnpm exec turbo run build --filter=@untitled-theme/icons-react
+      - name: Generate website assets
+        run: pnpm --filter @untitled-theme/scripts generate:website-assets
       - name: Install Vercel CLI
         run: npm install --global vercel@68.6.0
       - name: Pull Vercel project settings

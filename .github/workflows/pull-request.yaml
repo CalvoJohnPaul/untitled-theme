@@ -39,5 +39,7 @@ jobs:
         run: pnpm lint
       - name: Test
         run: pnpm test
+      - name: Generate website assets
+        run: pnpm --filter @untitled-theme/scripts generate:website-assets
       - name: Build
         run: pnpm build

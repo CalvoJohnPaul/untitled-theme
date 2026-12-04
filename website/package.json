@@ -3,11 +3,8 @@
 	"private": true,
 	"scripts": {
 		"dev": "next dev --turbopack",
-		"predev": "pnpm exec turbo run build --filter=@untitled-theme/icons-react && pnpm --filter @untitled-theme/scripts generate:website-assets",
 		"build": "next build --turbopack",
-		"prebuild": "pnpm --filter @untitled-theme/scripts generate:website-assets",
-		"start": "serve out --listen 3000",
-		"lint": "biome lint ."
+		"start": "serve out --listen 3000"
 	},
 	"dependencies": {
 		"@ark-ui/react": "^5.40.1",

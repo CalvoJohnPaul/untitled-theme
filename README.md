@@ -48,7 +48,7 @@ publishing and remain if publishing fails. A new run requests a new version bump
 
 Use **Actions → Deploy → Run workflow** on `main` to deploy production.
 There is no preview deployment option. The workflow runs lint/tests, builds
-the local React icon package, and uses `vercel build` followed by
+the local React icon package, generates website assets, and uses `vercel build` followed by
 `vercel deploy --prebuilt` so the website is not rebuilt on Vercel.
 
 Add these GitHub repository or environment secrets:
