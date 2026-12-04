@@ -60,11 +60,12 @@ async function generateIcons() {
 		if (selectedFrameworks.includes(SOLID)) promises.push(generateIconsSolid());
 
 		await Promise.all(promises);
-	} catch {
-		spinner.message('Something went wrong');
-	} finally {
 		spinner.stop('Icons generated');
 		p.outro('Goodbye!');
+	} catch (error) {
+		spinner.stop('Icon generation failed');
+		p.log.error(error instanceof Error ? error.message : String(error));
+		process.exitCode = 1;
 	}
 }
 

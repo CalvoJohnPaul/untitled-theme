@@ -18,14 +18,14 @@ import colors from '@untitled-theme/colors';
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  theme: {
-    extend: {
-      colors,
-    },
+	theme: {
+		extend: {
+			colors,
+		},
 
-    // 👇🏽 or this, to remove tailwind's default colors and use only untitled ui's
-    colors,
-  },
+		// 👇🏽 or this, to remove tailwind's default colors and use only untitled ui's
+		colors,
+	},
 };
 ```
 
@@ -37,7 +37,7 @@ import colors from '@untitled-theme/colors';
 import {createTheme, style} from '@vanilla-extract/css';
 
 export const [themeClass, vars] = createTheme({
-  color: colors,
+	color: colors,
 });
 ```
 
@@ -49,13 +49,13 @@ import colors from '@untitled-theme/colors/panda';
 import {defineConfig} from '@pandacss/dev';
 
 export default defineConfig({
-  theme: {
-    extend: {
-      tokens: {
-        colors,
-      },
-    },
-  },
+	theme: {
+		extend: {
+			tokens: {
+				colors,
+			},
+		},
+	},
 });
 ```
 

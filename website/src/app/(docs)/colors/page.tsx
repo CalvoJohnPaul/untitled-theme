@@ -1,6 +1,5 @@
-import {getColors} from '@/utils/getColors';
+import {getAllColors} from '@/utils/getColors';
 import type {Metadata} from 'next';
-import {Suspense} from 'react';
 import {Items} from './Items';
 
 export const metadata: Metadata = {
@@ -22,12 +21,7 @@ export const metadata: Metadata = {
 	},
 };
 
-export default async function Page() {
-	const colors = await getColors({limit: 12});
-
-	return (
-		<Suspense>
-			<Items data={colors} />
-		</Suspense>
-	);
+export default function Page() {
+	const colors = getAllColors();
+	return <Items data={colors} />;
 }

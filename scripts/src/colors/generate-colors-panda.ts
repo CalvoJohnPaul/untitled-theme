@@ -4,7 +4,7 @@ import {getWorkspaceRoot} from '../utils/get-workspace-root.js';
 import {flatten, unflatten} from './flatten.js';
 import {getColors} from './get-colors.js';
 
-const outdir = path.join(getWorkspaceRoot(), 'packages/core/colors/src/panda');
+const outdir = path.join(getWorkspaceRoot(), 'packages/colors/src/panda');
 
 export async function generateColorsPanda() {
 	try {

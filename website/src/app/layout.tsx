@@ -1,4 +1,3 @@
-import {Analytics} from '@vercel/analytics/next';
 import clsx from 'clsx';
 import type {Metadata} from 'next';
 import {ThemeProvider} from 'next-themes';
@@ -102,6 +101,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
 				'dark:scheme-dark',
 			)}
 			suppressHydrationWarning
+			data-scroll-behavior="smooth"
 		>
 			<body className="min-h-dvh font-sans text-olive-700 dark:text-olive-300">
 				<JsonLd<WebSite>
@@ -123,7 +123,6 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
 					<Navbar />
 					{children}
 				</ThemeProvider>
-				<Analytics />
 			</body>
 		</html>
 	);

@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 
 export default async function Page() {
 	const [icons, colors, iconsCount, colorsCount] = await Promise.all([
-		getIcons({limit: 24}),
-		getColors({limit: 3}),
+		getIcons(1).then((icons) => icons.slice(0, 24)),
+		getColors(1).then((colors) => colors.slice(0, 3)),
 		getIconsCount(),
 		getColorsCount(),
 	]);

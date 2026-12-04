@@ -18,5 +18,9 @@ export interface IconSnippetEntries {
 export interface Icon {
 	html: string;
 	name: string;
-	snippets: IconSnippetEntries;
+}
+
+export interface IconIndexEntry {
+	name: string;
+	page: number;
 }

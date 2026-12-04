@@ -22,7 +22,7 @@ const linkCss = clsx(
 
 export function Navbar() {
 	return (
-		<header className="flex h-16 items-center gap-1 border-b px-4 lg:px-6">
+		<header className="sticky top-0 z-sticky flex h-16 items-center gap-1 border-b bg-[Canvas] bg-fixed bg-no-repeat px-4 [background-image:var(--g)] lg:px-6">
 			<Link href="/">
 				<h1 className="font-heading text-gray-800 lg:text-xl dark:text-gray-50">
 					UT
@@ -126,12 +126,6 @@ function useLinks() {
 			path: '/colors',
 			label: 'Colors',
 			active: path.startsWith('/colors'),
-		},
-		{
-			path: '/examples',
-			label: 'Examples',
-			active: path.startsWith('/examples'),
-			hidden: process.env.NODE_ENV === 'production',
 		},
 		{
 			path: 'https://github.com/CalvoJohnPaul/untitled-theme',

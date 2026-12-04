@@ -25,15 +25,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
-      - shell: bash
-        run: |
-          echo "PNPM_STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
-      - uses: actions/cache@v4
+          cache: 'pnpm'
+      - name: Cache Turbo tasks
+        uses: actions/cache@v4
         with:
-          path: ${{ env.PNPM_STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}-$(date +'%Y%m')
+          path: .turbo
+          key: ${{ runner.os }}-turbo-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'turbo.json') }}-${{ github.sha }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
-      - run: pnpm install
-      - run: pnpm lint
-      - run: pnpm test
+            ${{ runner.os }}-turbo-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml', 'turbo.json') }}-
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Test
+        run: pnpm test
+      - name: Build
+        run: pnpm build

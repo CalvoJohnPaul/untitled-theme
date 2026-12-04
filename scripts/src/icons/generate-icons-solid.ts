@@ -1,12 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import svgson from 'svgson';
+import * as svgson from 'svgson';
 import {getWorkspaceRoot} from '../utils/get-workspace-root.js';
 import {type BarrelItem, createBarrelFile} from './create-barrel-file.js';
 import {generateJsdocPreview} from './generate-jsdoc-preview.js';
 import {type Icon, getIcons} from './get-icons.js';
 
-const outdir = path.join(getWorkspaceRoot(), 'packages/icons/solid/src');
+const outdir = path.join(getWorkspaceRoot(), 'packages/icons-solid/src');
 
 export async function generateIconsSolid() {
 	await fs.rm(outdir, {force: true, recursive: true});
@@ -64,7 +64,7 @@ async function toSolidComponent(icon: Icon) {
 		selfClose: true,
 		transformAttr(key, value, esc) {
 			if (key === CLASSNAME) {
-				return `class={cx("untitled-icon ${icon.name.kebab}", local.class)}`;
+				return `class={cx("untitled-icon ${icon.name.kebab}", props.class)}`;
 			}
 
 			if (key === REST_PROPS) {
@@ -82,7 +82,8 @@ async function toSolidComponent(icon: Icon) {
 }
 
 const template = `
-import {splitProps, type ComponentProps} from 'solid-js';
+import {omit} from 'solid-js';
+import type {ComponentProps} from '@solidjs/web';
 
 interface %name%Props extends ComponentProps<'svg'> {}
 
@@ -90,7 +91,7 @@ interface %name%Props extends ComponentProps<'svg'> {}
  * %comment%
  */
 export default function %name%(props: %name%Props) {
-  const [local, others] = splitProps(props, ['class']);
+  const others = omit(props, 'class');
 
   return %html%;
 }

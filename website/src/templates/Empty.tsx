@@ -13,14 +13,14 @@ export function Empty(props: {
 			className={clsx(props.className, 'py-12 lg:py-16')}
 		>
 			<div className="mt-10 lg:mt-12">
-				<h3 className="text-center font-heading lg:text-lg">
+				<h3 className="font-heading text-center lg:text-lg">
 					{props.title ?? 'No records found'}
 				</h3>
-				<p className="flex justify-center gap-1 text-olive-500 text-sm lg:text-base">
+				<p className="flex justify-center gap-1 text-sm text-olive-500 lg:text-base">
 					<span>{props.description ?? 'No record matches your search.'}</span>
 					<a
 						href="https://github.com/CalvoJohnPaul/untitled-theme/issues/new"
-						className="flex items-center gap-1 font-medium text-orange-600 text-sm underline underline-offset-2 dark:text-orange-400"
+						className="flex items-center gap-1 text-sm font-medium text-orange-600 underline underline-offset-2 dark:text-orange-400"
 						target="_blank"
 						rel="noopener noreferrer"
 					>

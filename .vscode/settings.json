@@ -1,16 +1,16 @@
 {
 	"editor.defaultFormatter": "biomejs.biome",
+	"editor.formatOnSave": true,
 	"editor.codeActionsOnSave": {
-		"source.organizeImports.biome": "explicit",
-		"source.fixAll.biome": "explicit"
+		"source.fixAll.biome": "always",
+		"source.organizeImports.biome": "always",
+		"source.removeUnusedImports": "always"
 	},
 	"files.associations": {
 		"*.css": "tailwindcss"
 	},
-	"tailwindCSS.experimental.classRegex": [["clsx\\(([^)]*)\\)", "'([^']*)'"]],
+	"tailwindCSS.classFunctions": ["clsx"],
 	"tailwindCSS.experimental.configFile": {
 		"website/src/app/globals.css": "website/src/**"
-	},
-	"prettier.enable": false,
-	"typescript.tsdk": "node_modules\\typescript\\lib"
+	}
 }

@@ -1,5 +1,5 @@
 import {Buffer} from 'node:buffer';
-import svgson from 'svgson';
+import * as svgson from 'svgson';
 import {createLruCache} from '../utils/create-lru-cache.js';
 
 const cache = createLruCache<string, string>(1000);

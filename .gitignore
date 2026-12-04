@@ -1,4 +1,8 @@
 node_modules
+.turbo
+website/src/assets/icons-catalog.json
+website/public/icon-snippets
+website/public/icon-previews
 out
 dist
 build
@@ -8,9 +12,9 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .svelte-kit
 .vercel
-packages/icons/react/src
-packages/icons/svelte/src
-packages/icons/solid/src
-packages/core/colors/src
+packages/icons-react/src
+packages/icons-svelte/src
+packages/icons-solid/src
+packages/colors/src
 .next
 next-env.d.ts

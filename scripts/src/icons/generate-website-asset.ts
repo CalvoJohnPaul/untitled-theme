@@ -1,11 +1,11 @@
 import {Biome} from '@biomejs/js-api/nodejs';
 import * as p from '@clack/prompts';
-import fs from 'node:fs/promises';
 import path from 'node:path';
 import {type CodeToHastOptions, codeToHtml} from 'shiki';
-import svgson from 'svgson';
+import * as svgson from 'svgson';
 import {getWorkspaceRoot} from '../utils/get-workspace-root.js';
 import {getIcons} from './get-icons.js';
+import {writeWebsiteIconAssets} from './write-website-assets.js';
 
 const biome = new Biome();
 const {projectKey} = biome.openProject(getWorkspaceRoot());
@@ -41,13 +41,21 @@ async function generateWebsiteAsset() {
 
 	const items = await Promise.all(promises);
 
-	const outputFile = path.join(
-		getWorkspaceRoot(),
-		'website/src/assets/icons.json',
-	);
-
-	spinner.message("Generating 'database.json'");
-	await fs.writeFile(outputFile, JSON.stringify(items, null, 2), 'utf-8');
+	spinner.message('Writing static catalog and icon snippets');
+	await writeWebsiteIconAssets(items, {
+		catalogFile: path.join(
+			getWorkspaceRoot(),
+			'website/src/assets/icons-catalog.json',
+		),
+		snippetsDirectory: path.join(
+			getWorkspaceRoot(),
+			'website/public/icon-snippets',
+		),
+		previewsDirectory: path.join(
+			getWorkspaceRoot(),
+			'website/public/icon-previews',
+		),
+	});
 
 	spinner.stop();
 	p.outro('Database generated successfully!');
@@ -161,7 +169,7 @@ async function toSolidSnippet(svg: string, name: string) {
 	});
 
 	const component = `
-		import type { ComponentProps } from 'solid-js';
+		import type { ComponentProps } from '@solidjs/web';
 
 		export default function ${name}(props: ComponentProps<'svg'>) {
 			return ${solidSvg};

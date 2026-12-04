@@ -1,0 +1,42 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"globalDependencies": ["assets/**", "scripts/src/**"],
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build"],
+			"outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+		},
+		"@untitled-theme/icons-react#build": {
+			"outputs": ["dist/**", "src/**"]
+		},
+		"@untitled-theme/icons-solid#build": {
+			"outputs": ["dist/**", "src/**"]
+		},
+		"@untitled-theme/icons-svelte#build": {
+			"outputs": ["dist/**", "src/**"]
+		},
+		"@untitled-theme/colors#build": {
+			"outputs": ["dist/**", "src/**"]
+		},
+		"@untitled-theme/website#build": {
+			"dependsOn": ["^build"],
+			"outputs": [
+				"out/**",
+				".next/**",
+				"!.next/cache/**",
+				"src/assets/icons-catalog.json",
+				"src/assets/colors.json",
+				"public/icon-snippets/**",
+				"public/icon-previews/**"
+			]
+		},
+		"dev": {
+			"dependsOn": ["^build"],
+			"cache": false,
+			"persistent": true
+		},
+		"test": {
+			"outputs": []
+		}
+	}
+}

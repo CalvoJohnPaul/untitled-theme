@@ -1,11 +1,10 @@
 packages:
-  - packages/**
+  - packages/*
   - website
-  - website-next
   - scripts
 
 onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
+  - "@tailwindcss/oxide"
   - esbuild
   - sharp
   - svelte-preprocess

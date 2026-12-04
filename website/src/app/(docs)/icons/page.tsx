@@ -1,6 +1,5 @@
-import {getIcons} from '@/utils/getIcons';
+import {getIconIndex} from '@/utils/getIcons';
 import type {Metadata} from 'next';
-import {Suspense} from 'react';
 import {Items} from './Items';
 
 export const metadata: Metadata = {
@@ -22,14 +21,7 @@ export const metadata: Metadata = {
 	},
 };
 
-export default async function Page() {
-	const data = await getIcons({
-		limit: process.env.NODE_ENV === 'development' ? 8 : 250,
-	});
-
-	return (
-		<Suspense>
-			<Items data={data} />
-		</Suspense>
-	);
+export default function Page() {
+	const data = getIconIndex();
+	return <Items data={data} />;
 }

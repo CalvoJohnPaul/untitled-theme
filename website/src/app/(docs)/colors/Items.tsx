@@ -6,47 +6,23 @@ import {Empty} from '@/templates/Empty';
 import type {ColorPalette} from '@/types';
 import {Clipboard} from '@ark-ui/react';
 import {CheckIcon, Copy01Icon} from '@untitled-theme/icons-react';
-import {useEffect, useState} from 'react';
 
 export function Items(props: {data: ColorPalette[]}) {
 	const [search] = useSearchContext();
-	const [data, setData] = useState(props.data);
-
-	useEffect(() => {
-		const controller = new AbortController();
-
-		fetch(`/api/colors?offset=${props.data.length}`, {
-			signal: controller.signal,
-		})
-			.then((res) => res.json())
-			.then((next) => setData((prev) => [...prev, ...next]))
-			.catch(() => []);
-
-		return () => {
-			controller.abort();
-		};
-	}, [props.data.length]);
-
-	useEffect(() => {
-		return () => {
-			setData(props.data);
-		};
-	}, [props.data]);
-
-	const result = data.filter((c) => {
-		return c.parent
-			.join('')
-			.replace(/-/g, '')
-			.toLowerCase()
-			.includes(search.replace(/\s+/g, '').toLowerCase());
+	const query = search.replace(/\s+/g, '').toLowerCase();
+	const result = props.data.filter((c) => {
+		return c.parent.join('').replace(/-/g, '').toLowerCase().includes(query);
 	});
 
 	if (result.length <= 0) return <Empty />;
 
 	return (
 		<div className="flex flex-col gap-4 font-mono lg:gap-6">
-			{result.map((color, idx) => (
-				<ColorProvider key={idx} value={color}>
+			{result.map((color) => (
+				<ColorProvider
+					key={color.parent.join('.') || Object.keys(color.children).join('.')}
+					value={color}
+				>
 					<Item />
 				</ColorProvider>
 			))}

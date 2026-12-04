@@ -3,7 +3,7 @@ import path from 'node:path';
 import {getWorkspaceRoot} from '../utils/get-workspace-root.js';
 import {getColors} from './get-colors.js';
 
-const outdir = path.join(getWorkspaceRoot(), 'packages/core/colors/src');
+const outdir = path.join(getWorkspaceRoot(), 'packages/colors/src');
 
 export async function generateColorsCore() {
 	try {

@@ -4,7 +4,7 @@ import {getWorkspaceRoot} from '../utils/get-workspace-root.js';
 import {flatten} from './flatten.js';
 import {getColors} from './get-colors.js';
 
-const outdir = path.join(getWorkspaceRoot(), 'packages/core/colors/src/vars');
+const outdir = path.join(getWorkspaceRoot(), 'packages/colors/src/vars');
 
 export async function generateColorsVars() {
 	try {

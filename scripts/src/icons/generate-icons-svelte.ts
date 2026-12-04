@@ -1,12 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import svgson from 'svgson';
+import * as svgson from 'svgson';
 import {getWorkspaceRoot} from '../utils/get-workspace-root.js';
 import {type BarrelItem, createBarrelFile} from './create-barrel-file.js';
 import {generateJsdocPreview} from './generate-jsdoc-preview.js';
 import {type Icon, getIcons} from './get-icons.js';
 
-const outdir = path.join(getWorkspaceRoot(), 'packages/icons/svelte/src');
+const outdir = path.join(getWorkspaceRoot(), 'packages/icons-svelte/src');
 
 export async function generateIconsSvelte() {
 	await fs.rm(outdir, {force: true, recursive: true});

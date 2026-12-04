@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {optimize} from 'svgo';
-import svgson from 'svgson';
+import * as svgson from 'svgson';
 import {getWorkspaceRoot} from '../utils/get-workspace-root.js';
 
 interface Name {
@@ -26,6 +26,7 @@ export async function getIcons() {
 	const filenames = await fs.readdir(assetsDir, 'utf-8');
 	const promises = filenames
 		.filter((filename) => filename.endsWith('svg'))
+		.sort()
 		.map(async (filename) => {
 			const {name, base} = path.parse(filename);
 			const location = path.join(assetsDir, base);

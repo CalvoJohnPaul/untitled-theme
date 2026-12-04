@@ -6,6 +6,8 @@
 
 ## Installation
 
+Requires Solid 2 and `@solidjs/web` 2.
+
 ```bash
 npm install @untitled-theme/icons-solid
 ```
@@ -16,7 +18,7 @@ npm install @untitled-theme/icons-solid
 import {Rocket01Icon} from '@untitled-theme/icons-solid';
 
 function Component() {
-  return <Rocket01Icon />;
+	return <Rocket01Icon />;
 }
 ```
 
@@ -26,7 +28,7 @@ or
 import Rocket01Icon from '@untitled-theme/icons-solid/Rocket01Icon';
 
 function Component() {
-  return <Rocket01Icon />;
+	return <Rocket01Icon />;
 }
 ```
 

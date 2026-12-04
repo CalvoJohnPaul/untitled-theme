@@ -1,21 +1,21 @@
 {
-	"name": "@untitled-theme/icons-svelte",
+	"name": "@untitled-theme/icons-solid",
 	"type": "module",
-	"version": "0.14.2",
+	"version": "0.14.1",
 	"license": "MIT",
-	"description": "Untitled UI icons for Svelte",
+	"description": "Untitled UI icons for Solid",
 	"keywords": [
 		"svg",
 		"icon",
 		"icons",
-		"Svelte",
-		"SvelteKit",
+		"Solid",
+		"Solid Start",
 		"Untitled UI"
 	],
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/CalvoJohnPaul/untitled-theme.git",
-		"directory": "packages/icons/svelte"
+		"directory": "packages/icons-solid"
 	},
 	"bugs": {
 		"url": "https://github.com/CalvoJohnPaul/untitled-theme/issues"
@@ -25,14 +25,28 @@
 		"email": "calvojp92@gmail.com"
 	},
 	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"sideEffects": false,
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"svelte": "./dist/index.js"
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
 		},
 		"./*": {
-			"types": "./dist/*.d.ts",
-			"svelte": "./dist/*"
+			"import": {
+				"types": "./dist/*.d.ts",
+				"default": "./dist/*.js"
+			},
+			"require": {
+				"types": "./dist/*.d.cts",
+				"default": "./dist/*.cjs"
+			}
 		},
 		"./package.json": {
 			"default": "./package.json"
@@ -45,22 +59,21 @@
 		"access": "public"
 	},
 	"scripts": {
-		"prebuild": "pnpm --filter @untitled-theme/scripts run generate:icons -f svelte",
-		"build": "svelte-package --input ./src",
+		"build": "tsdown",
+		"prebuild": "pnpm --filter @untitled-theme/scripts run generate:icons -f solid",
 		"release": "release-it"
 	},
 	"devDependencies": {
-		"@sveltejs/package": "^2.5.7",
-		"@sveltejs/vite-plugin-svelte": "^6.2.4",
-		"@tsconfig/svelte": "^5.0.8",
-		"release-it": "^19.2.4",
-		"svelte": "^5.53.0",
-		"svelte-preprocess": "^6.0.3",
-		"typescript": "^5.9.3",
-		"vite": "^7.3.1"
+		"@solidjs/web": "^2.0.4",
+		"release-it": "^21.1.3",
+		"solid-js": "^2.0.4",
+		"typescript": "^7.0.2",
+		"tsdown": "^0.23.8",
+		"unplugin-solid": "^3.0.0"
 	},
 	"peerDependencies": {
-		"svelte": "^5.0.0"
+		"@solidjs/web": "^2.0.4",
+		"solid-js": "^2.0.4"
 	},
 	"release-it": {
 		"hooks": {
