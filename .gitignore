@@ -18,3 +18,4 @@ packages/icons-solid/src
 packages/colors/src
 .next
 next-env.d.ts
+.env*
