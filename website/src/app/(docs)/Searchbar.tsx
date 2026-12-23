@@ -3,7 +3,7 @@
 import {useSearchContext} from '@/context/SearchContext';
 import {SearchLgIcon, XCloseIcon} from '@untitled-theme/icons-react';
 
-export function Searchbar() {
+export function Searchbar({label}: {label: string}) {
 	const [search, setSearch] = useSearchContext();
 
 	return (
@@ -15,7 +15,8 @@ export function Searchbar() {
 				onChange={(e) => {
 					setSearch(e.target.value);
 				}}
-				placeholder="Search"
+				placeholder={label}
+				aria-label={label}
 				className="h-12 w-full rounded border bg-transparent px-12 py-2 outline-none"
 			/>
 
@@ -23,7 +24,7 @@ export function Searchbar() {
 				<button
 					type="button"
 					className="absolute top-1/2 right-4 -translate-y-1/2"
-					tabIndex={-1}
+					aria-label="Clear search"
 					onClick={() => {
 						setSearch('');
 					}}

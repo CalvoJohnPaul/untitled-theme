@@ -43,12 +43,10 @@ export function Items({
 		const element = grid.current;
 		if (!element) return;
 		const update = () => {
-			const columns =
-				Number(getComputedStyle(element).getPropertyValue('--icon-columns')) ||
-				6;
-			const rowHeight =
-				(element.getBoundingClientRect().width - (columns - 1) * 8) / columns +
-				8;
+			const width = element.getBoundingClientRect().width;
+			const gap = 8;
+			const columns = Math.max(6, Math.floor((width + gap) / (60 + gap)));
+			const rowHeight = (width + gap) / columns;
 			setLayout((previous) =>
 				previous?.columns === columns && previous.rowHeight === rowHeight
 					? previous
@@ -74,15 +72,11 @@ export function Items({
 			<p className="mb-3 text-sm" role="status">
 				{result.length} icons found
 			</p>
-			<div
-				ref={grid}
-				tabIndex={-1}
-				className="[--icon-columns:6] sm:[--icon-columns:8] md:[--icon-columns:10] lg:[--icon-columns:12] xl:[--icon-columns:14]"
-			>
+			<div ref={grid} tabIndex={-1}>
 				{result.length === 0 ? (
 					<Empty />
 				) : !layout ? (
-					<div className="grid grid-cols-6 gap-2 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 xl:grid-cols-14">
+					<div className="grid grid-cols-6 gap-2 min-[440px]:grid-cols-[repeat(auto-fill,minmax(60px,1fr))]">
 						{result.slice(0, 84).map((icon) =>
 							initialPreviews[icon.name] ? (
 								<IconButton

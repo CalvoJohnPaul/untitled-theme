@@ -1,6 +1,7 @@
 import {getAllColors} from '@/utils/getColors';
 import type {Metadata} from 'next';
 import {Items} from './Items';
+import {Catalog} from '../Catalog';
 
 export const metadata: Metadata = {
 	title: 'Colors',
@@ -23,5 +24,9 @@ export const metadata: Metadata = {
 
 export default function Page() {
 	const colors = getAllColors();
-	return <Items data={colors} />;
+	return (
+		<Catalog title="Colors">
+			<Items data={colors} />
+		</Catalog>
+	);
 }

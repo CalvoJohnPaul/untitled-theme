@@ -1,153 +1,83 @@
-import {getColors, getColorsCount} from '@/utils/getColors';
-import {getIcons, getIconsCount} from '@/utils/getIcons';
-import type {Metadata} from 'next';
+import {getIconsCount} from '@/utils/getIcons';
+import {
+	ArrowRightIcon,
+	Grid01Icon,
+	HeartIcon,
+} from '@untitled-theme/icons-react';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-	title: 'Untitled Theme',
-	description: 'Open-source icons and color tokens for modern interfaces.',
-	alternates: {
-		canonical: '/',
-	},
-	openGraph: {
-		title: 'Untitled Theme',
-		description: 'Open-source icons and color tokens for modern interfaces.',
-		images: '/icons-opengraph-banner.png',
-	},
-	twitter: {
-		card: 'summary_large_image',
-		title: 'Untitled Theme',
-		description: 'Open-source icons and color tokens for modern interfaces.',
-		images: ['/icons-opengraph-banner.png'],
-	},
-};
-
 export default async function Page() {
-	const [icons, colors, iconsCount, colorsCount] = await Promise.all([
-		getIcons(1).then((icons) => icons.slice(0, 24)),
-		getColors(1).then((colors) => colors.slice(0, 3)),
-		getIconsCount(),
-		getColorsCount(),
-	]);
-
+	const count = (await getIconsCount()).toLocaleString('en-US');
 	return (
-		<main className="mx-auto max-w-5xl p-4 md:p-8 lg:p-12">
-			<div className="space-y-8 lg:space-y-10">
-				<section className="rounded-lg border p-6 lg:p-8">
-					<p className="font-mono text-olive-500 text-xs uppercase tracking-widest dark:text-olive-400">
-						Untitled Theme
-					</p>
-					<h1 className="mt-3 max-w-xl font-heading text-2xl text-olive-900 md:text-3xl dark:text-olive-100">
-						Untitled UI colors and icons in one place.
-					</h1>
-					<p className="mt-4 max-w-2xl text-olive-600 dark:text-olive-400">
-						Browse the full icon library and explore color palettes used across
-						Untitled UI.
-					</p>
-
-					<div className="mt-6 flex flex-wrap gap-3">
-						<Link
-							href="/icons"
-							className="rounded-md bg-olive-900 px-4 py-2 font-medium text-olive-100 text-sm dark:bg-white dark:text-olive-900"
-						>
-							Browse Icons
-						</Link>
-						<Link
-							href="/colors"
-							className="rounded-md border px-4 py-2 font-medium text-olive-700 text-sm hover:bg-olive-50 dark:text-olive-300 dark:hover:bg-olive-800/40"
-						>
-							Explore Colors
-						</Link>
-					</div>
-				</section>
-
-				<section className="grid gap-3 md:grid-cols-2">
-					<div className="rounded-lg border p-5">
-						<p className="font-mono text-olive-500 text-xs uppercase tracking-wide dark:text-olive-400">
-							Icons
-						</p>
-						<p className="mt-2 font-heading text-2xl text-olive-900 dark:text-olive-100">
-							{iconsCount.toLocaleString()}
-						</p>
-						<p className="mt-1 text-sm">
-							SVG icons with React, Svelte, and Solid snippets.
-						</p>
-						<div className="mt-4 grid grid-cols-6 gap-1 lg:grid-cols-8">
-							{icons.map((icon) => (
-								<div
-									key={icon.name}
-									className="flex aspect-square icon:size-6 items-center justify-center rounded border p-2 lg:icon:size-7"
-								>
-									<span
-										dangerouslySetInnerHTML={{
-											__html: icon.html,
-										}}
-									/>
-								</div>
-							))}
-						</div>
-					</div>
-
-					<div className="rounded-lg border p-5">
-						<p className="font-mono text-olive-500 text-xs uppercase tracking-wide dark:text-olive-400">
-							Color Palettes
-						</p>
-						<p className="mt-2 font-heading text-2xl text-olive-900 dark:text-olive-100">
-							{colorsCount.toLocaleString()}
-						</p>
-						<p className="mt-1 text-sm">
-							Organized color groups ready to copy and reuse.
-						</p>
-						<div className="mt-4 grid grid-cols-6 gap-1 lg:grid-cols-8">
-							{colors
-								.flatMap(({children}) => Object.values(children).slice(4))
-								.map((color) => {
-									const cssVars: Record<string, string> = {
-										'--bg': color,
-									};
-
-									return (
-										<div
-											key={color}
-											className="aspect-square rounded border p-1.5"
-											style={cssVars}
-										>
-											<div className="h-full rounded-xs bg-(--bg)"></div>
-										</div>
-									);
-								})}
-						</div>
-					</div>
-				</section>
-
-				<section>
-					<div className="rounded-lg border p-5">
-						<p className="font-mono text-olive-500 text-xs uppercase tracking-wide dark:text-olive-400">
-							Quick Install
-						</p>
-						<p className="mt-2 text-sm">
-							Get started by installing the packages via your favorite package
-							manager.
-						</p>
-
-						<div className="mt-4 space-y-2 font-mono text-sm">
-							<div className="overflow-x-auto whitespace-nowrap rounded border bg-olive-50 px-3 py-2 dark:bg-olive-800/25">
-								npm install{' '}
-								<span className="font-medium text-orange-600 dark:text-orange-400">
-									@untitled-theme/icons-react
-								</span>{' '}
-								<span className="opacity-25">{'// svelte or solid'}</span>
-							</div>
-							<div className="overflow-x-auto whitespace-nowrap rounded border bg-olive-50 px-3 py-2 dark:bg-olive-800/25">
-								npm install{' '}
-								<span className="font-medium text-orange-600 dark:text-orange-400">
-									@untitled-theme/colors
-								</span>
-							</div>
-						</div>
-					</div>
-				</section>
-			</div>
-		</main>
+		<div className="flex min-h-dvh flex-col text-center">
+			<main className="flex grow flex-col items-center justify-center px-5 py-10">
+				<p className="rounded-full border border-teal-700/20 bg-teal-500/5 px-3 py-1.5 font-medium font-mono text-teal-800 text-xs dark:border-teal-300/20 dark:text-teal-300">
+					@untitled-theme/icons-*
+				</p>
+				<h1 className="mt-7 font-heading text-[clamp(1.75rem,7.4vw,4.75rem)] text-olive-950 leading-[1.2] tracking-tight dark:text-white">
+					<span className="bg-linear-to-r from-teal-700 via-cyan-700 to-blue-700 bg-clip-text text-transparent dark:from-emerald-300 dark:via-cyan-300 dark:to-blue-400">
+						Untitled UI
+					</span>{' '}
+					icons
+				</h1>
+				<p className="mt-5 max-w-lg text-balance text-olive-600 leading-relaxed sm:text-lg dark:text-olive-300">
+					Browse {count} icons. Copy any SVG or use it as a component in React,
+					Svelte, or Solid.
+				</p>
+				<div className="mt-8 flex w-full max-w-xs flex-col gap-3 min-[480px]:max-w-none min-[480px]:flex-row min-[480px]:justify-center">
+					<Link
+						href="/icons/installation"
+						className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-olive-950 px-6 font-semibold text-white transition-colors hover:bg-olive-800 focus-visible:outline-offset-4 dark:bg-white dark:text-olive-950 dark:hover:bg-olive-200"
+					>
+						Get started
+						<ArrowRightIcon aria-hidden="true" className="size-5" />
+					</Link>
+					<Link
+						href="/icons"
+						className="inline-flex h-12 items-center justify-center gap-2 rounded-full border px-6 font-semibold text-olive-950 transition-colors hover:bg-olive-950/5 focus-visible:outline-offset-4 dark:text-white dark:hover:bg-white/10"
+					>
+						<Grid01Icon aria-hidden="true" className="size-5" />
+						Browse icons
+					</Link>
+				</div>
+			</main>
+			<footer className="flex items-center justify-center gap-1 pb-7 text-olive-600 text-xs dark:text-olive-400">
+				Made with{' '}
+				<svg aria-hidden="true" className="absolute size-0">
+					<defs>
+						<linearGradient id="heart-gradient">
+							<stop
+								stopColor="currentColor"
+								className="text-teal-700 dark:text-emerald-300"
+							/>
+							<stop
+								offset="50%"
+								stopColor="currentColor"
+								className="text-cyan-700 dark:text-cyan-300"
+							/>
+							<stop
+								offset="100%"
+								stopColor="currentColor"
+								className="text-blue-700 dark:text-blue-400"
+							/>
+						</linearGradient>
+					</defs>
+				</svg>
+				<HeartIcon
+					aria-hidden="true"
+					stroke="url(#heart-gradient)"
+					className="mx-0.5 size-3.5"
+				/>
+				<span className="sr-only">love</span> by{' '}
+				<a
+					href="https://jpcalvo.vercel.app"
+					target="_blank"
+					rel="noopener noreferrer"
+					className="font-medium text-olive-900 underline-offset-4 hover:underline dark:text-olive-100"
+				>
+					JP Calvo
+				</a>
+			</footer>
+		</div>
 	);
 }

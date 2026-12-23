@@ -1,13 +1,15 @@
-import {Providers} from './Providers';
-import {Searchbar} from './Searchbar';
+import {Navbar, Sidebar} from '../Navbar';
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
 	return (
-		<Providers>
-			<main className="mx-auto max-w-5xl p-4 md:p-8 lg:p-12">
-				<Searchbar />
-				{children}
-			</main>
-		</Providers>
+		<>
+			<Navbar />
+			<div className="flex min-h-[calc(100dvh-4rem)] gap-10 px-5 lg:px-8">
+				<aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-56 shrink-0 overflow-y-auto border-r py-9 pr-5 lg:block">
+					<Sidebar />
+				</aside>
+				<main className="min-w-0 grow py-8 lg:py-10">{children}</main>
+			</div>
+		</>
 	);
 }

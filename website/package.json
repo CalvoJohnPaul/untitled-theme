@@ -17,16 +17,17 @@
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-schemaorg": "^2.0.1",
+		"shiki": "4.6.0",
 		"tailwind-zag": "^1.1.0"
 	},
 	"devDependencies": {
-		"serve": "^14.2.8",
 		"@tailwindcss/turbopack": "^4.3.5",
 		"@types/node": "^26.6.11",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"babel-plugin-react-compiler": "^1.0.0",
 		"schema-dts": "^2.1.0",
+		"serve": "^14.2.8",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^7.0.2"
 	},

@@ -1,167 +1,142 @@
 'use client';
 
-import {ClientOnly, Menu, Portal, Switch} from '@ark-ui/react';
+import {ClientOnly, Dialog, Portal, Swap} from '@ark-ui/react';
 import {
 	CloudMoonIcon,
 	CloudSun01Icon,
 	Menu04Icon,
+	XCloseIcon,
 } from '@untitled-theme/icons-react';
-import clsx from 'clsx';
 import {useTheme} from 'next-themes';
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
-
-const linkCss = clsx(
-	'block',
-	'lg:text-sm',
-	'font-mono',
-	'font-medium',
-	'aria-page:text-orange-500',
-	'aria-page:dark:text-orange-400',
-);
+import {useState} from 'react';
+import {docsLinks} from './navigation';
 
 export function Navbar() {
 	return (
-		<header className="sticky top-0 z-sticky flex h-16 items-center gap-1 border-b bg-[Canvas] bg-fixed bg-no-repeat px-4 [background-image:var(--g)] lg:px-6">
-			<Link href="/">
-				<h1 className="font-heading text-gray-800 lg:text-xl dark:text-gray-50">
+		<header className="sticky top-0 z-sticky h-16 border-b bg-[Canvas] bg-fixed bg-no-repeat [background-image:var(--g)]">
+			<div className="flex h-full items-center gap-4 px-5 lg:px-8">
+				<Link
+					href="/"
+					className="mr-auto font-heading text-lg text-olive-950 dark:text-white"
+				>
 					UT
-				</h1>
-			</Link>
-			<div className="grow"></div>
-			<DesktopMenu />
-			<ClientOnly>
+				</Link>
+				<div className="hidden lg:block">
+					<TopLinks />
+				</div>
+				<ClientOnly>
+					<ThemeToggle />
+				</ClientOnly>
 				<MobileMenu />
-			</ClientOnly>
+			</div>
 		</header>
 	);
 }
 
-function DesktopMenu() {
-	const links = useLinks();
-
+function TopLinks() {
 	return (
-		<div className="hidden items-center gap-5 lg:flex">
-			{links.map((link) => (
+		<nav
+			aria-label="Main"
+			className="flex gap-5 font-mono text-sm [&_a:hover]:underline [&_a]:underline-offset-4 [&_[aria-current]]:text-teal-700 dark:[&_[aria-current]]:text-teal-300"
+		>
+			<Link href="/">Home</Link>
+			<Link href="/icons/installation" aria-current="location">
+				Docs
+			</Link>
+			<a
+				href="https://github.com/CalvoJohnPaul/untitled-theme"
+				target="_blank"
+				rel="noreferrer"
+			>
+				GitHub
+			</a>
+		</nav>
+	);
+}
+
+export function Sidebar() {
+	const path = usePathname().replace(/\/$/, '');
+	return (
+		<nav aria-label="Documentation" className="space-y-1 text-sm">
+			{docsLinks.map((link) => (
 				<Link
-					key={link.path}
-					href={link.path}
-					className={linkCss}
-					aria-current={link.active ? 'page' : undefined}
-					{...(link.external && {
-						prefetch: false,
-						target: '_blank',
-						rel: 'noreferrer noopener',
-					})}
+					key={link.href}
+					href={link.href}
+					aria-current={path === link.href ? 'page' : undefined}
+					className="block rounded-lg px-3 py-2 hover:bg-olive-500/10 aria-page:bg-teal-500/10 aria-page:font-medium aria-page:text-teal-800 dark:aria-page:text-teal-300"
 				>
 					{link.label}
 				</Link>
 			))}
-
-			<ClientOnly>
-				<div className="mx-2 h-4 border-l" />
-				<ThemeToggle />
-			</ClientOnly>
-		</div>
+		</nav>
 	);
 }
 
 function MobileMenu() {
-	const links = useLinks();
-
+	const [open, setOpen] = useState(false);
 	return (
-		<Menu.Root lazyMount>
-			<Menu.Trigger className="flex size-9 items-center justify-center rounded border lg:hidden">
+		<Dialog.Root
+			lazyMount
+			unmountOnExit
+			open={open}
+			onOpenChange={(e) => setOpen(e.open)}
+		>
+			<Dialog.Trigger aria-label="Open navigation" className="p-2 lg:hidden">
 				<Menu04Icon />
-			</Menu.Trigger>
+			</Dialog.Trigger>
 			<Portal>
-				<Menu.Positioner>
-					<Menu.Content className="z-dropdown w-48 ui-closed:animate-popover-out-bottom ui-open:animate-popover-in-bottom rounded-lg border bg-white dark:bg-olive-900">
-						<Menu.ItemGroup className="space-y-1 px-4 py-3">
-							{links.map((link) => (
-								<Menu.Item key={link.path} value={link.path} asChild>
-									<Link
-										href={link.path}
-										className={linkCss}
-										aria-current={link.active ? 'page' : undefined}
-										{...(link.external && {
-											prefetch: false,
-											target: '_blank',
-											rel: 'noreferrer noopener',
-										})}
-									>
-										{link.label}
-									</Link>
-								</Menu.Item>
-							))}
-						</Menu.ItemGroup>
-						<ClientOnly>
-							<Menu.Separator className="w-full border-t" />
-							<Menu.ItemGroup className="px-4 py-3">
-								<ThemeToggle />
-							</Menu.ItemGroup>
-						</ClientOnly>
-					</Menu.Content>
-				</Menu.Positioner>
+				<Dialog.Backdrop className="fixed inset-0 z-overlay bg-black/30 backdrop-blur-xs motion-safe:ui-open:animate-[fade-in_240ms_ease-out] motion-safe:ui-closed:animate-[fade-out_180ms_ease-in_forwards]" />
+				<Dialog.Positioner>
+					<Dialog.Content
+						className="fixed inset-y-0 left-0 z-modal w-72 max-w-[90vw] overflow-y-auto bg-white p-5 motion-safe:ui-open:animate-drawer-in motion-safe:ui-closed:animate-drawer-out dark:bg-olive-950"
+						onClick={(e) => {
+							if (e.target instanceof Element && e.target.closest('a'))
+								setOpen(false);
+						}}
+					>
+						<div className="mb-2 flex justify-end">
+							<Dialog.Title className="sr-only">Navigation</Dialog.Title>
+							<Dialog.CloseTrigger
+								aria-label="Close navigation"
+								className="p-2"
+							>
+								<XCloseIcon className="size-5" />
+							</Dialog.CloseTrigger>
+						</div>
+						<Sidebar />
+					</Dialog.Content>
+				</Dialog.Positioner>
 			</Portal>
-		</Menu.Root>
+		</Dialog.Root>
 	);
 }
 
-function useLinks() {
-	const path = usePathname();
-	const links: {
-		path: string;
-		label: string;
-		active?: boolean;
-		external?: boolean;
-	}[] = [
-		{
-			path: '/icons',
-			label: 'Icons',
-			active: path.startsWith('/icons'),
-		},
-		{
-			path: '/colors',
-			label: 'Colors',
-			active: path.startsWith('/colors'),
-		},
-		{
-			path: 'https://github.com/CalvoJohnPaul/untitled-theme',
-			label: 'Github',
-			external: true,
-		},
-	];
-
-	return links;
-}
-
 function ThemeToggle() {
-	const {theme: theme_, setTheme} = useTheme();
-	const theme = theme_ ?? 'dark';
-
+	const {resolvedTheme, setTheme} = useTheme();
+	const dark = resolvedTheme === 'dark';
 	return (
-		<Switch.Root
-			checked={theme === 'dark'}
-			onCheckedChange={() => {
-				setTheme(theme === 'dark' ? 'light' : 'dark');
-			}}
-			className="shrink-0"
+		<button
+			type="button"
+			aria-label={`Switch to ${dark ? 'light' : 'dark'} mode`}
+			onClick={() => setTheme(dark ? 'light' : 'dark')}
+			className="grid p-2 hover:text-olive-950 dark:hover:text-white"
 		>
-			<Switch.Control className="block h-8 w-14 cursor-pointer rounded-full bg-olive-200 p-1 dark:bg-olive-800/50">
-				<Switch.Thumb className="flex size-6 ui-checked:translate-x-6 items-center justify-center rounded-full bg-orange-500 text-orange-50 shadow-sm transition-transform duration-200">
-					<Switch.Context>
-						{(api) =>
-							api.checked ? (
-								<CloudMoonIcon className="size-3.5" />
-							) : (
-								<CloudSun01Icon className="size-3.5" />
-							)
-						}
-					</Switch.Context>
-				</Switch.Thumb>
-			</Switch.Control>
-			<Switch.HiddenInput />
-		</Switch.Root>
+			<Swap.Root swap={dark} aria-hidden="true" className="size-5">
+				<Swap.Indicator
+					type="on"
+					className="motion-safe:ui-open:animate-theme-in motion-safe:ui-closed:animate-theme-out"
+				>
+					<CloudSun01Icon className="size-5" />
+				</Swap.Indicator>
+				<Swap.Indicator
+					type="off"
+					className="motion-safe:ui-open:animate-theme-in motion-safe:ui-closed:animate-theme-out"
+				>
+					<CloudMoonIcon className="size-5" />
+				</Swap.Indicator>
+			</Swap.Root>
+		</button>
 	);
 }

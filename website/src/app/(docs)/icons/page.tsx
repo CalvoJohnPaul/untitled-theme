@@ -1,6 +1,7 @@
 import {getIconIndex, getIcons} from '@/utils/getIcons';
 import type {Metadata} from 'next';
 import {Items} from './Items';
+import {Catalog} from '../Catalog';
 
 export const metadata: Metadata = {
 	title: 'Icons',
@@ -27,5 +28,9 @@ export default async function Page() {
 	const initialPreviews = Object.fromEntries(
 		initialIcons.map(({name, html}) => [name, html]),
 	);
-	return <Items data={data} initialPreviews={initialPreviews} />;
+	return (
+		<Catalog title="Icons">
+			<Items data={data} initialPreviews={initialPreviews} />
+		</Catalog>
+	);
 }

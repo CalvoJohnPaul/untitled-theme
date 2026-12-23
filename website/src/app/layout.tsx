@@ -4,7 +4,6 @@ import {ThemeProvider} from 'next-themes';
 import {Geist, Geist_Mono, Rammetto_One} from 'next/font/google';
 import type {WebSite} from 'schema-dts';
 import './globals.css';
-import {Navbar} from './Navbar';
 import {JsonLd} from 'react-schemaorg';
 
 const body = Geist({
@@ -39,7 +38,7 @@ const mono = Geist_Mono({
 
 const siteName = 'Untitled Theme';
 const siteDescription =
-	'Open-source Untitled UI icons and color tokens for modern product interfaces.';
+	'Browse Untitled UI icons, copy SVGs, or install icon components for React, Svelte, and Solid.';
 const siteUrl = 'https://untitled-theme.xyz';
 const ogImage = '/icons-opengraph-banner.png';
 
@@ -77,8 +76,7 @@ export const metadata: Metadata = {
 	keywords: [
 		'Untitled UI icons',
 		'icon library',
-		'design tokens',
-		'color palette',
+		'SVG icons',
 		'react icons',
 		'svelte icons',
 		'solid icons',
@@ -120,7 +118,6 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
 					enableColorScheme={false}
 					disableTransitionOnChange={false}
 				>
-					<Navbar />
 					{children}
 				</ThemeProvider>
 			</body>
