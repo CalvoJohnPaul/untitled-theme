@@ -2,9 +2,9 @@ import clsx from 'clsx';
 import type {Metadata} from 'next';
 import {ThemeProvider} from 'next-themes';
 import {Geist, Geist_Mono, Rammetto_One} from 'next/font/google';
-import type {WebSite} from 'schema-dts';
+import type {WebSite, WithContext} from 'schema-dts';
+import {siteName, siteUrl} from './seo';
 import './globals.css';
-import {JsonLd} from 'react-schemaorg';
 
 const body = Geist({
 	weight: ['400', '500', '600', '700'],
@@ -36,11 +36,18 @@ const mono = Geist_Mono({
 	adjustFontFallback: true,
 });
 
-const siteName = 'Untitled Theme';
 const siteDescription =
 	'Browse Untitled UI icons, copy SVGs, or install icon components for React, Svelte, and Solid.';
-const siteUrl = 'https://untitled-theme.xyz';
-const ogImage = '/icons-opengraph-banner.png';
+const author = {name: 'JP Calvo', url: 'https://jpcalvo.vercel.app'};
+
+const website: WithContext<WebSite> = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	author: {'@type': 'Person', ...author},
+	name: siteName,
+	description: siteDescription,
+	url: siteUrl,
+};
 
 export const metadata: Metadata = {
 	title: {
@@ -49,38 +56,8 @@ export const metadata: Metadata = {
 	},
 	description: siteDescription,
 	applicationName: siteName,
+	authors: [author],
 	metadataBase: new URL(siteUrl),
-	alternates: {
-		canonical: './',
-	},
-	openGraph: {
-		title: siteName,
-		description: siteDescription,
-		url: '/',
-		siteName,
-		type: 'website',
-		locale: 'en_US',
-		images: [
-			{
-				url: ogImage,
-				alt: `${siteName} preview image`,
-			},
-		],
-	},
-	twitter: {
-		card: 'summary_large_image',
-		title: siteName,
-		description: siteDescription,
-		images: [ogImage],
-	},
-	keywords: [
-		'Untitled UI icons',
-		'icon library',
-		'SVG icons',
-		'react icons',
-		'svelte icons',
-		'solid icons',
-	],
 	verification: {
 		google: 'YBU87GjlKIWAHyFNy6ZXE802gBNhU2acCfQ-8s1tlQ0',
 	},
@@ -102,13 +79,10 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
 			data-scroll-behavior="smooth"
 		>
 			<body className="min-h-dvh font-sans text-olive-700 dark:text-olive-300">
-				<JsonLd<WebSite>
-					item={{
-						'@context': 'https://schema.org',
-						'@type': 'WebSite',
-						name: siteName,
-						description: siteDescription,
-						url: siteUrl,
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{
+						__html: JSON.stringify(website).replace(/</g, '\\u003c'),
 					}}
 				/>
 				<ThemeProvider

@@ -1,4 +1,5 @@
 import type {MetadataRoute} from 'next';
+import {siteUrl} from './seo';
 
 export const dynamic = 'force-static';
 
@@ -8,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
 			userAgent: '*',
 			allow: '/',
 		},
-		sitemap: 'https://untitled-theme.xyz/sitemap.xml',
+		sitemap: `${siteUrl}/sitemap.xml`,
 	};
 }

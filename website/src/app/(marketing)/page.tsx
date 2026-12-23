@@ -1,3 +1,4 @@
+import {pageMetadata} from '@/app/seo';
 import {getIconsCount} from '@/utils/getIcons';
 import {
 	ArrowRightIcon,
@@ -5,6 +6,8 @@ import {
 	HeartIcon,
 } from '@untitled-theme/icons-react';
 import Link from 'next/link';
+
+export const metadata = pageMetadata('/');
 
 export default async function Page() {
 	const count = (await getIconsCount()).toLocaleString('en-US');

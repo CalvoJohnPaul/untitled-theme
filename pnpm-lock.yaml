@@ -150,9 +150,6 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
-      react-schemaorg:
-        specifier: ^2.0.1
-        version: 2.0.1(react@19.3.1)(schema-dts@2.1.0)(typescript@7.0.2)
       shiki:
         specifier: 4.6.0
         version: 4.6.0
@@ -2680,14 +2677,6 @@ packages:
     resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
     peerDependencies:
       react: ^19.3.1
-
-  react-schemaorg@2.0.1:
-    resolution: {integrity: sha512-3mS63dmMFYgKmmaBB2TWtQ9MHCzy/YJfDKxyCMUmJ2V3VzFMwVqCCagazsRA93BnOAkXfX0t29GTJx+2CoaL+Q==}
-    engines: {node: '>=12.0.0'}
-    peerDependencies:
-      react: '>=16.3.0'
-      schema-dts: '>=0.7.4'
-      typescript: '>=3.1.6'
 
   react@19.3.1:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
@@ -5631,12 +5620,6 @@ snapshots:
     dependencies:
       react: 19.3.1
       scheduler: 0.28.0
-
-  react-schemaorg@2.0.1(react@19.3.1)(schema-dts@2.1.0)(typescript@7.0.2):
-    dependencies:
-      react: 19.3.1
-      schema-dts: 2.1.0
-      typescript: 7.0.2
 
   react@19.3.1: {}
 

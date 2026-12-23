@@ -1,3 +1,4 @@
+import {pageMetadata} from '@/app/seo';
 import {codeToHtml} from 'shiki';
 import {version as react} from '../../../../../../packages/icons-react/package.json';
 import {version as solid} from '../../../../../../packages/icons-solid/package.json';
@@ -5,10 +6,7 @@ import {version as svelte} from '../../../../../../packages/icons-svelte/package
 import {CopyButton} from '../../CopyButton';
 import {FrameworkTabs} from './FrameworkTabs';
 
-export const metadata = {
-	title: 'Installation',
-	description: 'Install and use Untitled UI icons in React, Svelte, or Solid.',
-};
+export const metadata = pageMetadata('/icons/installation/');
 
 const frameworks = [
 	{name: 'React', version: react, requires: 'React 18 or 19'},

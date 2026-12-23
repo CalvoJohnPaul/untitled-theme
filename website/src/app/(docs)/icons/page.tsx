@@ -1,26 +1,9 @@
 import {getIconIndex, getIcons} from '@/utils/getIcons';
-import type {Metadata} from 'next';
+import {pageMetadata} from '@/app/seo';
 import {Items} from './Items';
 import {Catalog} from '../Catalog';
 
-export const metadata: Metadata = {
-	title: 'Icons',
-	description: "Browse all of Untitled UI's icons.",
-	alternates: {
-		canonical: '/icons',
-	},
-	openGraph: {
-		title: 'Untitled Theme Icons',
-		description: "Browse all of Untitled UI's icons",
-		images: '/icons-opengraph-banner.png',
-	},
-	twitter: {
-		card: 'summary_large_image',
-		title: 'Untitled Theme Icons',
-		description: "Browse all of Untitled UI's icons.",
-		images: ['/icons-opengraph-banner.png'],
-	},
-};
+export const metadata = pageMetadata('/icons/');
 
 export default async function Page() {
 	const data = getIconIndex();
