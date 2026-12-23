@@ -91,9 +91,9 @@ export default function IconDialog({
 			finalFocusEl={finalFocusEl}
 		>
 			<Portal>
-				<Dialog.Backdrop className="fixed inset-0 z-overlay ui-closed:animate-fade-out ui-open:animate-fade-in bg-olive-800/25 backdrop-blur-xs dark:bg-olive-800/10" />
+				<Dialog.Backdrop className="fixed inset-0 z-overlay ui-closed:animate-fade-out ui-open:animate-fade-in bg-slate-950/20 backdrop-blur-xs dark:bg-black/35" />
 				<Dialog.Positioner>
-					<Dialog.Content className="fixed right-0 bottom-0 z-modal w-full ui-closed:animate-slide-down ui-open:animate-slide-up border-t bg-white p-4 md:p-6 lg:p-8 dark:bg-olive-900">
+					<Dialog.Content className="fixed right-0 bottom-0 z-modal w-full ui-closed:animate-slide-down ui-open:animate-slide-up rounded-t-2xl border-t border-teal-900/10 bg-linear-to-r from-[#f1fbf8] to-[#f1f6ff] p-4 md:p-6 lg:p-8 dark:border-white/10 dark:from-[#142321] dark:to-[#171f2c]">
 						<Dialog.Title className="sr-only">{icon.name}</Dialog.Title>
 						<Dialog.CloseTrigger
 							aria-label="Close icon details"
@@ -106,11 +106,11 @@ export default function IconDialog({
 							<div>
 								{previews[icon.name] ? (
 									<div
-										className="w-fit rounded border p-3"
+										className="w-fit rounded-xl bg-teal-500/10 p-3 text-teal-800 dark:text-teal-200"
 										dangerouslySetInnerHTML={{__html: previews[icon.name]}}
 									/>
 								) : (
-									<div className="rounded border p-3" role="status">
+									<div className="rounded-xl bg-teal-500/10 p-3" role="status">
 										{previewError ? (
 											<button type="button" onClick={retryPreview}>
 												Retry preview
@@ -121,7 +121,7 @@ export default function IconDialog({
 									</div>
 								)}
 
-								<div className="mt-5 flex max-h-dvh w-fit items-center gap-5 overflow-y-auto rounded bg-olive-100 px-3 py-2 dark:bg-olive-700/15">
+								<div className="mt-5 flex max-h-dvh w-fit items-center gap-5 overflow-y-auto rounded-xl bg-teal-900/5 px-3 py-2 text-teal-900 dark:bg-teal-200/10 dark:text-teal-100">
 									<code className="font-mono">&lt;{icon.name}&nbsp;/&gt;</code>
 									<Clipboard.Root className="flex" value={`<${icon.name} />`}>
 										<Clipboard.Trigger className="p-1">
@@ -161,7 +161,7 @@ export default function IconDialog({
 												<Tabs.Trigger
 													key={tab.value}
 													value={tab.value}
-													className="ui-selected:text-orange-600 dark:ui-selected:text-orange-400"
+													className="ui-selected:text-teal-700 dark:ui-selected:text-teal-300"
 												>
 													{tab.label}
 												</Tabs.Trigger>
@@ -193,17 +193,15 @@ export default function IconDialog({
 													className={clsx(
 														'[&_.shiki]:p-4',
 														'[&_.shiki]:h-full',
-														'[&_.shiki]:rounded',
+														'[&_.shiki]:rounded-xl',
 														'[&_.shiki]:overflow-auto',
 														'[&_.shiki]:border',
 														'[&_.shiki]:font-mono',
-														'[&_.shiki]:bg-(--shiki-light-bg)',
+														'[&_.shiki]:border-slate-900/10 [&_.shiki]:bg-white',
 														'[&_.shiki]:text-(--shiki-light)',
-														'[&_.shiki]:dark:bg-(--shiki-dark-bg)',
+														'[&_.shiki]:dark:border-white/10 [&_.shiki]:dark:bg-[#10171c]',
 														'[&_.shiki]:dark:text-(--shiki-dark)',
-														'[&_.shiki_span]:bg-(--shiki-light-bg)',
 														'[&_.shiki_span]:text-(--shiki-light)',
-														'[&_.shiki_span]:dark:bg-(--shiki-dark-bg)',
 														'[&_.shiki_span]:dark:text-(--shiki-dark)',
 													)}
 													dangerouslySetInnerHTML={{

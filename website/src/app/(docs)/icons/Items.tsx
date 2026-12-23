@@ -6,6 +6,7 @@ import {VirtualRows} from '@/templates/VirtualRows';
 import type {IconIndexEntry} from '@/types';
 import dynamic from 'next/dynamic';
 import {useLayoutEffect, useRef, useState} from 'react';
+import {Searchbar} from '../Searchbar';
 import {seedIconPreviews, useIconPreviews} from './useIconPreviews';
 
 const IconDialog = dynamic(() => import('./IconDialog'), {
@@ -45,7 +46,7 @@ export function Items({
 		const update = () => {
 			const width = element.getBoundingClientRect().width;
 			const gap = 8;
-			const columns = Math.max(6, Math.floor((width + gap) / (60 + gap)));
+			const columns = Math.max(1, Math.floor((width + gap) / (68 + gap)));
 			const rowHeight = (width + gap) / columns;
 			setLayout((previous) =>
 				previous?.columns === columns && previous.rowHeight === rowHeight
@@ -69,14 +70,20 @@ export function Items({
 
 	return (
 		<>
-			<p className="mb-3 text-sm" role="status">
-				{result.length} icons found
-			</p>
+			<Searchbar label="Search icons">
+				<span
+					className="shrink-0 font-mono text-xs text-olive-600 dark:text-olive-400"
+					role="status"
+				>
+					{result.length.toLocaleString('en-US')}{' '}
+					{result.length === 1 ? 'icon' : 'icons'}
+				</span>
+			</Searchbar>
 			<div ref={grid} tabIndex={-1}>
 				{result.length === 0 ? (
-					<Empty />
+					<Empty catalog="icons" />
 				) : !layout ? (
-					<div className="grid grid-cols-6 gap-2 min-[440px]:grid-cols-[repeat(auto-fill,minmax(60px,1fr))]">
+					<div className="grid grid-cols-[repeat(auto-fill,minmax(68px,1fr))] gap-2">
 						{result.slice(0, 84).map((icon) =>
 							initialPreviews[icon.name] ? (
 								<IconButton
@@ -89,7 +96,7 @@ export function Items({
 								<div
 									key={icon.name}
 									aria-hidden="true"
-									className="flex aspect-square items-center justify-center rounded border p-2"
+									className="flex aspect-square items-center justify-center"
 								>
 									<span className="size-8 rounded bg-olive-100 motion-safe:animate-pulse dark:bg-olive-800" />
 								</div>
@@ -182,16 +189,35 @@ function IconButton({
 	html?: string;
 	onSelect: (icon: IconIndexEntry, element: HTMLButtonElement) => void;
 }) {
+	const prepare = (button: HTMLButtonElement) => {
+		preloadDialog();
+		const rect = button.getBoundingClientRect();
+		const center = rect.left + rect.width / 2;
+		const inset = Math.min(window.innerWidth / 2, icon.name.length * 3.7 + 20);
+		const offset =
+			Math.max(inset, Math.min(center, window.innerWidth - inset)) - center;
+		button.style.setProperty('--offset', `${offset}px`);
+		button.style.setProperty(
+			'--tip-top',
+			rect.bottom + 38 > window.innerHeight ? '-2rem' : '100%',
+		);
+	};
 	return (
 		<button
 			type="button"
 			aria-label={icon.name}
 			aria-haspopup="dialog"
-			className="icon:size-8 icon:stroke-[1.66667] flex aspect-square cursor-pointer items-center justify-center rounded border p-2 hover:bg-olive-50 dark:hover:bg-olive-800/10"
-			onPointerEnter={preloadDialog}
-			onFocus={preloadDialog}
+			className="group relative flex aspect-square scroll-mt-40 items-center justify-center rounded-xl hover:bg-teal-500/10 hover:text-teal-700 focus-visible:bg-teal-500/10 focus-visible:outline-teal-500 dark:hover:text-teal-300 icon:size-7 icon:stroke-[1.75] motion-safe:transition-colors motion-safe:icon:transition-transform motion-safe:hover:icon:scale-110"
+			onPointerEnter={(event) => prepare(event.currentTarget)}
+			onFocus={(event) => prepare(event.currentTarget)}
 			onClick={(event) => onSelect(icon, event.currentTarget)}
 		>
+			<span
+				aria-hidden="true"
+				className="pointer-events-none absolute top-(--tip-top) left-[calc(50%+var(--offset))] hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-olive-950 px-2 py-1 font-mono text-xs text-white shadow group-hover:block group-focus-visible:block dark:bg-olive-100 dark:text-olive-950"
+			>
+				{icon.name}
+			</span>
 			{html ? (
 				<span aria-hidden="true" dangerouslySetInnerHTML={{__html: html}} />
 			) : (

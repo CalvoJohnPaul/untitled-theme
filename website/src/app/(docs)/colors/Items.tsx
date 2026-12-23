@@ -14,7 +14,7 @@ export function Items(props: {data: ColorPalette[]}) {
 		return c.parent.join('').replace(/-/g, '').toLowerCase().includes(query);
 	});
 
-	if (result.length <= 0) return <Empty />;
+	if (result.length <= 0) return <Empty catalog="colors" />;
 
 	return (
 		<div className="flex flex-col gap-4 font-mono lg:gap-6">

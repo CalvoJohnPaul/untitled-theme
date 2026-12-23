@@ -51,11 +51,8 @@ export function VirtualRows({
 
 	useLayoutEffect(() => {
 		// A filtered list starts at its first row, even after a deep scroll.
-		if (
-			previousResetKey.current !== resetKey &&
-			window.scrollY > scrollMargin
-		) {
-			window.scrollTo({top: scrollMargin});
+		if (previousResetKey.current !== resetKey) {
+			window.scrollTo({top: 0, behavior: 'instant'});
 		}
 		previousResetKey.current = resetKey;
 		virtualizer.measure();
@@ -73,6 +70,7 @@ export function VirtualRows({
 			{virtualizer.getVirtualItems().map((row) => (
 				<div
 					key={row.key}
+					className="hover:z-1 focus-within:z-1"
 					data-index={row.index}
 					ref={virtualizer.measureElement}
 					style={{
